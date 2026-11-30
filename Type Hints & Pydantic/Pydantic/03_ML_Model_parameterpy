@@ -1,0 +1,55 @@
+from typing import Literal
+from pydantic import BaseModel, Field, field_validator
+
+
+class MLModelConfig(BaseModel):
+
+    model_name: Literal[
+        "RandomForest",
+        "XGBoost",
+        "NeuralNetwork",
+        "CNN"
+    ]
+
+    learning_rate: float = Field(gt=0, le=1)
+
+    batch_size: int = Field(gt=0, le=1024)
+
+    epochs: int = Field(gt=0, le=1000)
+
+    dropout: float = Field(ge=0, lt=1)
+
+    num_classes: int = Field(gt=1)
+
+    @field_validator("model_name", mode="before")
+    @classmethod
+    def normalize_model_name(cls, value):
+
+        if isinstance(value, str):
+            return value.strip()
+
+        return value
+
+    @field_validator("batch_size")
+    @classmethod
+    def validate_batch_size(cls, value):
+
+        if value & (value - 1) != 0:
+            raise ValueError(
+                "Batch size should be a power of 2"
+            )
+
+        return value
+
+
+config = MLModelConfig(
+    model_name=" CNN ",
+    learning_rate=0.001,
+    batch_size=32,
+    epochs=50,
+    dropout=0.3,
+    num_classes=10
+)
+
+print(config.model_dump())
+    
