@@ -37,7 +37,7 @@ def insert_patient_data(stduent :Student):
     print(stduent.books)
     print(stduent.address)
 
-    print('patient data iserted successfully')
+    print('User data iserted successfully')
 
 
 

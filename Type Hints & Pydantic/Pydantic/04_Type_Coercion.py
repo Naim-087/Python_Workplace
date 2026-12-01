@@ -17,11 +17,6 @@ class CropRecommendation(BaseModel):
     reason: str
 
     
-
-   
-
-    
-
     # BEFORE: clean raw LLM output
     @field_validator("crop", mode="before")
     @classmethod
