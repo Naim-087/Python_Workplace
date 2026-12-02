@@ -1,0 +1,4 @@
+cd D:\python_work_place\testing\Calculator_Project
+
+python -m pytest test_calculator.py -v
+
